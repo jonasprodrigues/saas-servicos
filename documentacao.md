@@ -201,20 +201,6 @@ O cronograma considera uma atividade principal por dia, com entrega verificável
 | 30/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Testes de integração, responsividade e correção de erros | Aplicação integrada e funcionamento validado |
 | 30/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Apresentação e documentação técnica | Versão V1 documentada e pronta para validação |
 
-### 6.1. Controle diário de atividades
-
-| Dia | Status | Observações |
-|---|---|---|
-| 01 | Pendente | |
-| 02 | Pendente | |
-| 03 | Pendente | |
-| 04 | Pendente | |
-| 05 | Pendente | |
-| 06 | Pendente | |
-| 07 | Pendente | |
-| 08 | Pendente | |
-| 09 | Pendente | |
-| 10 | Pendente | |
 
 Os status deverão ser atualizados conforme o andamento do projeto.
 
