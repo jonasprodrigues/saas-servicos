@@ -1,0 +1,1157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Preenchimento Automático | NaHoraCerta</title>
+
+    <style>
+
+        :root {
+            --navy: #172554;
+            --blue: #2563EB;
+            --blue-light: #EFF6FF;
+            --background: #F5F7FA;
+            --white: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --green: #16A34A;
+            --red: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENU LATERAL */
+
+        .menu-lateral {
+            width: 250px;
+            background: var(--navy);
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: #60A5FA;
+        }
+
+        .menu-titulo {
+            font-size: 11px;
+            color: #94A3B8;
+            margin: 25px 10px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            color: #CBD5E1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover,
+        .menu-item.ativo {
+            background: #263B70;
+            color: white;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cabecalho {
+            height: 70px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .cabecalho h2 {
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        .usuario {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .principal {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .voltar:hover {
+            color: var(--blue);
+        }
+
+        .titulo-pagina {
+            margin-bottom: 25px;
+        }
+
+        .titulo-pagina h1 {
+            font-size: 25px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .titulo-pagina p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card-titulo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .card-titulo h3 {
+            font-size: 16px;
+            color: var(--navy);
+        }
+
+        .icone {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--blue-light);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* ORIENTAÇÕES */
+
+        .orientacao {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
+            padding: 17px;
+            margin-bottom: 20px;
+        }
+
+        .orientacao strong {
+            display: block;
+            color: #1D4ED8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .orientacao p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .exemplo {
+            background: white;
+            border-radius: 7px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #475569;
+            border: 1px solid #DBEAFE;
+        }
+
+        /* FORMULÁRIO */
+
+        .campo {
+            margin-bottom: 17px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: var(--text);
+        }
+
+        .campo input,
+        .campo textarea,
+        .campo select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            background: white;
+            color: var(--text);
+        }
+
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #2563EB15;
+        }
+
+        .campo textarea {
+            resize: vertical;
+            min-height: 140px;
+            line-height: 1.6;
+        }
+
+        .campo small {
+            display: block;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* VOZ */
+
+        .area-narracao {
+            position: relative;
+        }
+
+        .botoes-voz {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .botao {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .botao-azul {
+            background: var(--blue);
+            color: white;
+        }
+
+        .botao-azul:hover {
+            background: #1D4ED8;
+        }
+
+        .botao-claro {
+            background: #F1F5F9;
+            color: var(--text);
+        }
+
+        .botao-claro:hover {
+            background: #E2E8F0;
+        }
+
+        .botao-verde {
+            background: var(--green);
+            color: white;
+        }
+
+        .botao-verde:hover {
+            background: #15803D;
+        }
+
+        .botao-vermelho {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .status-voz {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .status-voz.ouvindo {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* DADOS IDENTIFICADOS */
+
+        .grade-campos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 18px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        /* TEXTO CONVERTIDO */
+
+        .texto-convertido {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 18px;
+            min-height: 100px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #475569;
+            white-space: pre-wrap;
+        }
+
+        .opcoes {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .opcao-item {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: white;
+        }
+
+        .opcao-item h4 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .opcao-item p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .opcao-item button {
+            margin-top: 12px;
+        }
+
+        /* AÇÕES */
+
+        .acoes-finais {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .aviso {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .mensagem {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 800px) {
+
+            .menu-lateral {
+                display: none;
+            }
+
+            .principal {
+                padding: 20px 15px;
+            }
+
+            .cabecalho {
+                padding: 0 18px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .titulo-pagina h1 {
+                font-size: 21px;
+            }
+
+            .grade-campos {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+
+            .acoes-finais {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acoes-finais button {
+                width: 100%;
+            }
+
+            .botoes-voz button {
+                flex: 1;
+            }
+
+            .usuario {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <div class="logo">
+                NaHora<span>Certa</span>
+            </div>
+
+            <div class="menu-titulo">Principal</div>
+
+            <a href="dashboard.html" class="menu-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="clientes.html" class="menu-item">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="agenda.html" class="menu-item">
+                <span>▣</span> Agenda
+            </a>
+
+            <a href="servicos.html" class="menu-item ativo">
+                <span>🔧</span> Ordens de serviço
+            </a>
+
+            <div class="menu-titulo">Gestão</div>
+
+            <a href="financeiro.html" class="menu-item">
+                <span>R$</span> Financeiro
+            </a>
+
+            <a href="dados-da-conta.html" class="menu-item">
+                <span>⚙</span> Dados da conta
+            </a>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+
+        <main class="conteudo">
+
+            <header class="cabecalho">
+
+                <h2>Assistente de preenchimento</h2>
+
+                <div class="usuario">
+                    Oficina | Administrador
+                </div>
+
+            </header>
+
+            <section class="principal">
+
+                <a href="servicos.html" class="voltar">
+                    ← Voltar para ordens de serviço
+                </a>
+
+                <div class="titulo-pagina">
+
+                    <h1>✨ Novo serviço automático</h1>
+
+                    <p>
+                        Descreva o atendimento ou utilize o microfone.
+                        O sistema organizará as informações para facilitar
+                        o preenchimento da ordem de serviço.
+                    </p>
+
+                </div>
+
+                <div id="mensagem" class="mensagem"></div>
+
+                <!-- NARRAÇÃO -->
+
+                <div class="card">
+
+                    <div class="card-titulo">
+
+                        <div class="icone">🎙</div>
+
+                        <h3>1. Descreva o atendimento</h3>
+
+                    </div>
+
+                    <div class="orientacao">
+
+                        <strong>Como narrar corretamente?</strong>
+
+                        <p>
+                            Fale de maneira natural, como se estivesse
+                            explicando o atendimento para outro mecânico.
+                            Informe os dados que conhecer e descreva
+                            o problema relatado pelo cliente.
+                        </p>
+
+                        <div class="exemplo">
+
+                            <strong>Exemplo de narração:</strong><br>
+
+                            Cliente João da Silva, telefone 24999999999.
+                            Veículo Chevrolet Onix, ano 2020, placa ABC1D23,
+                            com 85 mil quilômetros rodados. O cliente relata
+                            um barulho na suspensão dianteira ao passar
+                            por buracos. Solicita uma avaliação da suspensão
+                            e possível troca de componentes, caso necessário.
+
+                        </div>
+
+                    </div>
+
+                    <div class="campo area-narracao">
+
+                        <label for="relato">
+                            Relato do atendimento
+                        </label>
+
+                        <textarea
+                            id="relato"
+                            placeholder="Digite aqui o relato do cliente ou clique no botão para começar a narrar..."
+                        ></textarea>
+
+                        <small>
+                            Você pode digitar, colar um texto ou utilizar o reconhecimento de voz.
+                        </small>
+
+                    </div>
+
+                    <div class="botoes-voz">
+
+                        <button
+                            type="button"
+                            class="botao botao-azul"
+                            id="botaoVoz"
+                            onclick="iniciarVoz()"
+                        >
+                            🎙 Iniciar narração
+                        </button>
+
+                        <button
+                            type="button"
+                            class="botao botao-claro"
+                            onclick="limparRelato()"
+                        >
+                            Limpar texto
+                        </button>
+
+                        <button
+                            type="button"
+                            class="botao botao-claro"
+                            onclick="organizarInformacoes()"
+                        >
+                            Enviar informações
+                        </button>
+
+                    </div>
+
+                    <div id="statusVoz" class="status-voz">
+                        <span>●</span>
+                        Aguardando narração.
+                    </div>
+
+                </div>
+
+                <!-- INFORMAÇÕES IDENTIFICADAS -->
+
+                <div class="card">
+
+                    <div class="card-titulo">
+
+                        <div class="icone">📋</div>
+
+                        <h3>2. Informações identificadas</h3>
+
+                    </div>
+
+                    <p style="font-size:13px;color:#64748B;margin-bottom:20px;line-height:1.5">
+
+                        Confira os dados identificados no relato.
+                        Você pode corrigir ou complementar qualquer informação.
+
+                    </p>
+
+                    <div class="grade-campos">
+
+    <div class="campo">
+        <label for="cliente">Nome do cliente</label>
+        <input type="text" id="cliente">
+    </div>
+
+    <div class="campo">
+        <label for="telefone">Telefone</label>
+        <input type="text" id="telefone">
+    </div>
+
+    <div class="campo">
+        <label for="placa">Placa do veículo</label>
+        <input type="text" id="placa">
+    </div>
+
+    <div class="campo">
+        <label for="marca">Marca</label>
+        <input type="text" id="marca">
+    </div>
+
+    <div class="campo">
+        <label for="modelo">Modelo</label>
+        <input type="text" id="modelo">
+    </div>
+
+    <div class="campo">
+        <label for="ano">Ano</label>
+        <input type="text" id="ano">
+    </div>
+
+    <div class="campo">
+        <label for="quilometragem">Quilometragem</label>
+        <input type="text" id="quilometragem">
+    </div>
+
+    <div class="campo">
+        <label for="combustivel">Combustível</label>
+
+        <select id="combustivel">
+            <option value="">Não informado</option>
+            <option value="Flex">Flex</option>
+            <option value="Gasolina">Gasolina</option>
+            <option value="Etanol">Etanol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="GNV">GNV</option>
+            <option value="Elétrico">Elétrico</option>
+            <option value="Híbrido">Híbrido</option>
+        </select>
+    </div>
+
+    <div class="campo campo-completo">
+        <label for="servico">Serviço solicitado</label>
+        <input type="text" id="servico">
+    </div>
+
+</div>
+
+                </div>
+
+
+                <!-- AÇÕES FINAIS -->
+
+                <div class="acoes-finais">
+
+                    <div class="aviso">
+
+                        Revise os dados antes de enviar para a ordem de serviço.<br>
+                        Nenhuma informação será confirmada sem sua revisão.
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="botao botao-verde"
+                        onclick="confirmarDados()"
+                    >
+                        ✓ Criar ordem de serviço
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        let reconhecimento = null;
+        let textoReconhecido = "";
+
+        const relato = document.getElementById("relato");
+
+        // RECUPERAR DADOS ANTERIORES
+
+        function recuperarRascunho() {
+
+            const rascunho = sessionStorage.getItem("nahoracerta_os_rascunho");
+
+            if (!rascunho) {
+                return;
+            }
+
+            const dados = JSON.parse(rascunho);
+
+            const campos = [
+                "cliente",
+                "telefone",
+                "placa",
+                "marca",
+                "modelo",
+                "ano",
+                "quilometragem",
+                "combustivel",
+                "servico"
+            ];
+
+            campos.forEach(function(campo) {
+
+                if (dados[campo]) {
+                    document.getElementById(campo).value = dados[campo];
+                }
+
+            });
+
+            if (dados.descricao) {
+                relato.value = dados.descricao;
+                //atualizarTextoConvertido();
+            }
+
+        }
+
+        // LIMPAR RELATO
+
+        function limparRelato() {
+
+            relato.value = "";
+            textoReconhecido = "";
+
+            document.getElementById("textoConvertido").textContent =
+                "Nenhum texto organizado ainda.";
+
+            document.getElementById("opcoes").style.display = "none";
+
+        }
+
+        // RECONHECIMENTO DE VOZ
+
+        function iniciarVoz() {
+
+            const SpeechRecognition =
+                window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+
+                alert(
+                    "Seu navegador não oferece reconhecimento de voz. " +
+                    "Utilize o Google Chrome ou digite o relato manualmente."
+                );
+
+                return;
+
+            }
+
+            if (reconhecimento) {
+
+                reconhecimento.stop();
+                return;
+
+            }
+
+            reconhecimento = new SpeechRecognition();
+
+            reconhecimento.lang = "pt-BR";
+            reconhecimento.continuous = true;
+            reconhecimento.interimResults = true;
+
+            textoReconhecido = relato.value;
+
+            reconhecimento.onstart = function() {
+
+                document.getElementById("statusVoz").textContent =
+                    "● Ouvindo... fale o relato do atendimento.";
+
+                document.getElementById("statusVoz").classList.add("ouvindo");
+
+                document.getElementById("botaoVoz").textContent =
+                    "⏹ Encerrar narração";
+
+            };
+
+            reconhecimento.onresult = function(evento) {
+
+                let textoFinal = "";
+                let textoParcial = "";
+
+                for (
+                    let i = evento.resultIndex;
+                    i < evento.results.length;
+                    i++
+                ) {
+
+                    if (evento.results[i].isFinal) {
+
+                        textoFinal += evento.results[i][0].transcript + " ";
+
+                    } else {
+
+                        textoParcial += evento.results[i][0].transcript + " ";
+
+                    }
+
+                }
+
+                if (textoFinal) {
+
+                    textoReconhecido += textoFinal;
+
+                }
+
+                relato.value = textoReconhecido + textoParcial;
+
+            };
+
+            reconhecimento.onerror = function() {
+
+                document.getElementById("statusVoz").textContent =
+                    "Não foi possível reconhecer a voz. Verifique o microfone e tente novamente.";
+
+            };
+
+            reconhecimento.onend = function() {
+
+                reconhecimento = null;
+
+                document.getElementById("statusVoz").textContent =
+                    "● Narração encerrada.";
+
+                document.getElementById("statusVoz").classList.remove("ouvindo");
+
+                document.getElementById("botaoVoz").textContent =
+                    "🎙 Iniciar narração";
+
+            };
+
+            reconhecimento.start();
+
+        }
+
+        // EXTRAIR INFORMAÇÕES DO TEXTO
+
+        function organizarInformacoes() {
+
+            const texto = relato.value.trim();
+
+            if (!texto) {
+
+                alert("Digite ou narre o atendimento primeiro.");
+                return;
+
+            }
+
+            const textoMinusculo = texto.toLowerCase();
+
+            // CLIENTE
+
+            const cliente = texto.match(
+                /(?:cliente|nome do cliente)\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){1,4})/i
+            );
+
+            if (cliente) {
+                document.getElementById("cliente").value = cliente[1].trim();
+            }
+
+            // TELEFONE
+
+            const telefone = texto.match(
+                /(?:\(?\d{2}\)?\s*)?(?:9?\d{4})[-.\s]?\d{4}/
+            );
+
+            if (telefone) {
+                document.getElementById("telefone").value = telefone[0].trim();
+            }
+
+            // PLACA
+
+            const placa = texto.match(
+                /\b[A-Z]{3}[- ]?\d[A-Z0-9]\d{2}\b/i
+            );
+
+            if (placa) {
+                document.getElementById("placa").value =
+                    placa[0].replace(/[- ]/g, "").toUpperCase();
+            }
+
+            // ANO
+
+            const ano = texto.match(/\b(?:19|20)\d{2}\b/);
+
+            if (ano) {
+                document.getElementById("ano").value = ano[0];
+            }
+
+            // QUILOMETRAGEM
+
+            const km = texto.match(
+                /(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:mil\s*)?(?:quilômetros|quilometros|km)\b/i
+            );
+
+            if (km) {
+
+                document.getElementById("quilometragem").value =
+                    km[0].trim();
+
+            }
+
+            // MARCAS E MODELOS
+
+            const marcas = [
+                "Chevrolet",
+                "Volkswagen",
+                "Fiat",
+                "Ford",
+                "Toyota",
+                "Honda",
+                "Hyundai",
+                "Renault",
+                "Nissan",
+                "Jeep",
+                "Citroën",
+                "Peugeot",
+                "Mitsubishi"
+            ];
+
+            for (let i = 0; i < marcas.length; i++) {
+
+                if (textoMinusculo.includes(marcas[i].toLowerCase())) {
+
+                    document.getElementById("marca").value = marcas[i];
+
+                    break;
+
+                }
+
+            }
+
+            // COMBUSTÍVEL
+
+            const combustiveis = [
+                ["flex", "Flex"],
+                ["gasolina", "Gasolina"],
+                ["etanol", "Etanol"],
+                ["diesel", "Diesel"],
+                ["gnv", "GNV"],
+                ["elétrico", "Elétrico"],
+                ["eletrico", "Elétrico"],
+                ["híbrido", "Híbrido"],
+                ["hibrido", "Híbrido"]
+            ];
+
+            for (let i = 0; i < combustiveis.length; i++) {
+
+                if (textoMinusculo.includes(combustiveis[i][0])) {
+
+                    document.getElementById("combustivel").value =
+                        combustiveis[i][1];
+
+                    break;
+
+                }
+
+            }
+
+            // SERVIÇO SOLICITADO
+
+            const servicos = [
+                "troca de óleo",
+                "troca de oleo",
+                "revisão",
+                "revisao",
+                "freios",
+                "suspensão",
+                "suspensao",
+                "embreagem",
+                "motor",
+                "ar-condicionado",
+                "alinhamento",
+                "balanceamento",
+                "diagnóstico",
+                "diagnostico"
+            ];
+
+            for (let i = 0; i < servicos.length; i++) {
+
+                if (textoMinusculo.includes(servicos[i])) {
+
+                    document.getElementById("servico").value =
+                        servicos[i].charAt(0).toUpperCase() +
+                        servicos[i].slice(1);
+
+                    break;
+
+                }
+
+            }
+
+            //atualizarTextoConvertido();
+
+        }
+
+        
+       
+        // CONFIRMAR E RETORNAR
+
+        function confirmarDados() {
+
+    const dados = {
+
+        id: Date.now(),
+
+        cliente: document.getElementById("cliente").value.trim(),
+
+        telefone: document.getElementById("telefone").value.trim(),
+
+        placa: document.getElementById("placa").value.trim().toUpperCase(),
+
+        marca: document.getElementById("marca").value.trim(),
+
+        modelo: document.getElementById("modelo").value.trim(),
+
+        ano: document.getElementById("ano").value.trim(),
+
+        quilometragem: document.getElementById("quilometragem").value.trim(),
+
+        combustivel: document.getElementById("combustivel").value,
+
+        nome: document.getElementById("servico").value.trim() || "Avaliação mecânica",
+
+        mecanico: "",
+
+        preco: 0,
+
+        data: new Date().toISOString().split("T")[0],
+
+        status: "Em avaliação",
+
+        descricao: relato.value.trim(),
+
+        observacoes: ""
+
+    };
+
+    if (!dados.cliente || !dados.placa) {
+
+        alert("Informe pelo menos o nome do cliente e a placa do veículo.");
+
+        return;
+
+    }
+
+    let servicos = JSON.parse(
+        localStorage.getItem("nahoracerta_servicos") || "[]"
+    );
+
+    servicos.push(dados);
+
+    localStorage.setItem(
+        "nahoracerta_servicos",
+        JSON.stringify(servicos)
+    );
+
+    alert("Ordem de serviço criada com sucesso!");
+
+    window.location.href = "servicos.html";
+
+}
+        recuperarRascunho();
+
+    </script>
+
+</body>
+</html>

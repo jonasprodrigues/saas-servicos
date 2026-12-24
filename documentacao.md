@@ -116,7 +116,7 @@ As seguintes telas deverão ser desenvolvidas:
 | Assinatura | Visualização do plano e situação da assinatura |
 | Configurações | Dados cadastrais da empresa |
 
-![Dashboard do sistema](Mapa-de-processo%20Login.png)
+![Dashboard do sistema](./03-modelagem/Mapa-de-processo%20Login.png)
 
 ### 4.2. Módulo específico — Oficina mecânica
 
@@ -182,18 +182,24 @@ Os dados poderão ser fictícios, mas deverão ser coerentes entre as diferentes
 
 O cronograma considera uma atividade principal por dia, com entrega verificável ao final de cada etapa.
 
-| Dia | Atividade | Resultado esperado |
-|---|---|---|
-| 01 | Definição da identidade visual, estrutura do projeto e organização do HTML | Arquivo inicial e padrão visual definidos |
-| 02 | Desenvolvimento do layout principal, menu lateral e cabeçalho | Estrutura de navegação funcional |
-| 03 | Desenvolvimento do Dashboard | Painel com indicadores e informações fictícias |
-| 04 | Desenvolvimento da tela de Clientes | Listagem, cadastro e edição simulados |
-| 05 | Desenvolvimento da tela de Serviços | Cadastro, edição e preços |
-| 06 | Desenvolvimento do módulo Financeiro | Entradas, saídas e resumo financeiro |
-| 07 | Desenvolvimento do módulo específico do nicho piloto | Fluxo principal do segmento funcionando |
-| 08 | Implementação das interações, modais, notificações e armazenamento local | Operações simuladas funcionando |
-| 09 | Responsividade, revisão visual e correção de erros | Protótipo adaptado a diferentes dispositivos |
-| 10 | Testes completos, apresentação e documentação final | Protótipo V1 concluído e pronto para validação |
+| Dia | Status | Atividade | Resultado esperado |
+|---|---|---|---|
+| 22/12/2026 | <span style="color: green">**PRONTO**</span> | Definição da identidade visual, estrutura do projeto e organização do HTML | Arquivo inicial e padrão visual definidos |
+| 22/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do layout principal, menu lateral e cabeçalho | Estrutura de navegação funcional |
+| 23/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do Dashboard | Painel com indicadores e informações fictícias |
+| 23/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento da tela de Clientes | Listagem, cadastro e edição simulados |
+| 24/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento da tela de Serviços | Cadastro, edição e gerenciamento de preços |
+| 24/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do módulo Financeiro | Controle de entradas, saídas e resumo financeiro |
+| 25/12/2026 | **PENDENTE** | Desenvolvimento do módulo específico do nicho piloto | Fluxo principal do segmento funcionando |
+| 25/12/2026 | **PENDENTE** | Implementação das interações, modais, notificações e armazenamento local | Operações simuladas funcionando |
+| 26/12/2026 | **PENDENTE** | Responsividade, revisão visual e correção de erros | Protótipo HTML/CSS/JavaScript revisado e adaptado a diferentes dispositivos |
+| 27/12/2026 | **PENDENTE** | Preparação do ambiente React e migração da estrutura HTML/CSS/JavaScript para componentes React | Aplicação convertida para React, com componentes e páginas organizados |
+| 28/12/2026 | **PENDENTE** | Configuração do projeto Supabase e integração com React | Aplicação conectada ao banco de dados Supabase |
+| 28/12/2026 | **PENDENTE** | Modelagem do banco de dados e criação das tabelas necessárias | Estrutura do banco de dados criada e relacionamentos definidos |
+| 29/12/2026 | **PENDENTE** | Implementação das operações de cadastro, consulta, edição e exclusão (CRUD) | Aplicação realizando operações reais no banco de dados |
+| 29/12/2026 | **PENDENTE** | Testes de cadastros, consultas, alterações e exclusões | Operações verificadas e dados persistidos corretamente no Supabase |
+| 30/12/2026 | **PENDENTE** | Testes de integração, responsividade e correção de erros | Aplicação integrada e funcionamento validado |
+| 30/12/2026 | **PENDENTE** | Apresentação e documentação técnica | Versão V1 documentada e pronta para validação |
 
 ### 6.1. Controle diário de atividades
 

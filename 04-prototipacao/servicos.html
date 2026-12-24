@@ -631,6 +631,37 @@ body {
     color: var(--muted);
     font-size: 11px;
 }
+3.separador-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.separador-formulario span {
+    font-size: 13px;
+    font-weight: bold;
+    color: #172554;
+}
+
+.botao-auto {
+    background: #EFF6FF;
+    color: #2563EB;
+    border: 1px solid #BFDBFE;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 50px;
+}
+
+.botao-auto:hover {
+    background: #DBEAFE;
+    
+}
 
 /* RESPONSIVIDADE */
 
@@ -962,7 +993,15 @@ body {
         <div class="formulario">
 
             <div class="separador-formulario">
-                DADOS DO CLIENTE
+                <span>DADOS DO CLIENTE</span>
+
+                <button
+                    type="button"
+                    class="botao-auto"
+                    onclick="abrirPreenchimentoAutomatico()"
+                >
+                    ✨ Preencher automaticamente
+                </button>
             </div>
 
             <div class="campo campo-completo">
@@ -1729,6 +1768,47 @@ document.getElementById("formServico")
         fecharModal();
 
     });
+
+    function abrirPreenchimentoAutomatico() {
+
+    const campos = [
+        "cliente",
+        "telefone",
+        "placa",
+        "marca",
+        "modelo",
+        "ano",
+        "quilometragem",
+        "combustivel",
+        "servico",
+        "mecanico",
+        "preco",
+        "data",
+        "status",
+        "descricao",
+        "observacoes"
+    ];
+
+    const dados = {};
+
+    campos.forEach(function(campo) {
+
+        const elemento = document.getElementById(campo);
+
+        if (elemento) {
+            dados[campo] = elemento.value;
+        }
+
+    });
+
+    sessionStorage.setItem(
+        "nahoracerta_os_rascunho",
+        JSON.stringify(dados)
+    );
+
+    window.location.href = "novo-servico-automatico.html";
+
+}
 
 // EDITAR ORDEM DE SERVIÇO
 
