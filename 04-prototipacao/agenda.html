@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda | GestãoPro</title>
+   
+   
+<style>
+
+    :root {
+        --navy: #172554;
+        --blue: #2563EB;
+        --background: #F5F7FA;
+        --white: #FFFFFF;
+        --text: #1E293B;
+        --muted: #64748B;
+        --border: #E2E8F0;
+        --green: #16A34A;
+        --red: #DC2626;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--text);
+    }
+
+    /* MENU LATERAL */
+
+    .menu {
+        width: 250px;
+        background: var(--navy);
+        color: var(--white);
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        padding: 25px 18px;
+        z-index: 100;
+        transition: transform 0.3s;
+    }
+
+    .logo {
+        padding: 8px 10px 30px;
+        font-size: 23px;
+        
+    }
+
+    .logo h2 {
+        font-size: 24px;
+    }
+
+    .logo span {
+        color: #60A5FA;
+    }
+
+    .logo p {
+        font-size: 11px;
+        color: #CBD5E1;
+        margin-top: 5px;
+    }
+
+    .menu-titulo {
+        color: #94A3B8;
+        font-size: 11px;
+        text-transform: uppercase;
+        margin: 15px 10px 12px;
+        letter-spacing: 1px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 12px;
+        margin-bottom: 5px;
+        border-radius: 7px;
+        color: #CBD5E1;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .menu a:hover,
+    .menu a.ativo {
+        background: var(--blue);
+        color: var(--white);
+    }
+
+    .menu-icone {
+        width: 22px;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .menu-rodape {
+        position: absolute;
+        bottom: 25px;
+        left: 18px;
+        right: 18px;
+        border-top: 1px solid #334155;
+        padding-top: 15px;
+    }
+
+    /* CONTEÚDO */
+
+    .conteudo {
+        width: calc(100% - 250px);
+        margin-left: 250px;
+        min-height: 100vh;
+    }
+
+    /* CABEÇALHO */
+
+    .topo {
+        height: 75px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+    }
+
+    .topo h2 {
+        font-size: 19px;
+        color: var(--navy);
+    }
+
+    .usuario {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    /* BOTÃO MENU MOBILE */
+
+    .menu-mobile {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 25px;
+        color: var(--navy);
+        cursor: pointer;
+    }
+
+    /* ÁREA PRINCIPAL */
+
+    main {
+        padding: 30px;
+    }
+
+    .cabecalho {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .cabecalho h1 {
+        color: var(--navy);
+        font-size: 25px;
+        margin-bottom: 7px;
+    }
+
+    .cabecalho p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* BOTÕES */
+
+    button {
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: 0.2s;
+    }
+
+    .botao-principal {
+        background: var(--blue);
+        color: white;
+        padding: 12px 17px;
+    }
+
+    .botao-principal:hover {
+        background: #1D4ED8;
+    }
+
+    /* INDICADORES */
+
+    .indicadores {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .indicador {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .indicador p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .indicador h2 {
+        font-size: 25px;
+        color: var(--navy);
+    }
+
+    /* AGENDA */
+
+    .agenda {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+    }
+
+    .painel {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px;
+        min-width: 0;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .painel-titulo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .painel-titulo h2 {
+        font-size: 16px;
+        color: var(--navy);
+    }
+
+    /* NAVEGAÇÃO DO CALENDÁRIO */
+
+    .navegacao {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navegacao button {
+        background: #EFF6FF;
+        color: var(--blue);
+        padding: 8px 12px;
+    }
+
+    .navegacao button:hover {
+        background: #DBEAFE;
+    }
+
+    /* CALENDÁRIO */
+
+    .calendario {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+        text-align: center;
+    }
+
+    .dia-semana {
+        font-size: 12px;
+        font-weight: bold;
+        color: var(--muted);
+        padding: 10px 0;
+    }
+
+    .dia {
+        padding: 12px 3px;
+        border-radius: 7px;
+        cursor: pointer;
+        min-height: 45px;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .dia:hover {
+        background: #EFF6FF;
+    }
+
+    .dia.selecionado {
+        background: var(--blue);
+        color: white;
+    }
+
+    .dia.hoje {
+        border: 1px solid var(--blue);
+    }
+
+    .dia.vazio {
+        cursor: default;
+    }
+
+    /* COMPROMISSOS */
+
+    .lista {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .compromisso {
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--blue);
+        padding: 14px;
+        border-radius: 7px;
+    }
+
+    .compromisso h3 {
+        font-size: 15px;
+        color: var(--navy);
+        margin-bottom: 7px;
+    }
+
+    .compromisso p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 5px;
+    }
+
+    /* STATUS */
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        margin-top: 7px;
+    }
+
+    .confirmado {
+        background: #DCFCE7;
+        color: #166534;
+    }
+
+    .pendente {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .cancelado {
+        background: #FEE2E2;
+        color: #991B1B;
+    }
+
+    .vazio-lista {
+        color: var(--muted);
+        text-align: center;
+        padding: 30px 10px;
+        font-size: 13px;
+    }
+
+    /* RODAPÉ */
+
+    .rodape {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 1100px) {
+
+        .agenda {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    @media (max-width: 800px) {
+
+        .menu {
+            transform: translateX(-100%);
+        }
+
+        .menu.aberto {
+            transform: translateX(0);
+        }
+
+        .conteudo {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .menu-mobile {
+            display: block;
+        }
+
+        .topo {
+            padding: 0 20px;
+        }
+
+        main {
+            padding: 22px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .usuario-info {
+            display: none;
+        }
+
+        .topo {
+            padding: 0 15px;
+        }
+
+        .topo h2 {
+            font-size: 16px;
+        }
+
+        .cabecalho {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .cabecalho h1 {
+            font-size: 22px;
+        }
+
+        .cabecalho .botao-principal {
+            width: 100%;
+        }
+
+        .indicadores {
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .indicador {
+            padding: 13px;
+        }
+
+        .indicador h2 {
+            font-size: 19px;
+        }
+
+        .indicador p {
+            font-size: 11px;
+        }
+
+        main {
+            padding: 18px 14px;
+        }
+
+        .painel {
+            padding: 14px;
+        }
+
+        .dia {
+            padding: 10px 1px;
+            font-size: 12px;
+            min-height: 40px;
+        }
+
+        .painel-titulo {
+            flex-wrap: wrap;
+        }
+
+        .navegacao {
+            gap: 5px;
+        }
+
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    
+      
+    <aside class="menu" id="menu">
+
+        <div class="logo">
+            <h2>NaHora<span>Certa</span></h2>
+            <p>Gestão inteligente de serviços</p>
+        </div>
+
+        <div class="menu-titulo">Principal</div>
+
+        <a href="dashboard.html">
+            <span class="menu-icone">▦</span>
+            Dashboard
+        </a>
+
+        <a href="clientes.html">
+            <span class="menu-icone">♙</span>
+            Clientes
+        </a>
+
+        <a href="agenda.html"  class="ativo">
+            <span class="menu-icone">▣</span>
+            Agenda
+        </a>
+
+        <a href="servicos.html">
+            <span class="menu-icone">⚙</span>
+            Serviços
+        </a>
+
+        <a href="financeiro.html">
+            <span class="menu-icone">R$</span>
+            Financeiro
+        </a>
+
+        <div class="menu-rodape">
+
+            <a href="dados-da-conta.html">
+                <span class="menu-icone">🛠️</span>
+                Dados da conta
+            </a>
+            <a href="index.html">
+                <span class="menu-icone">⇥</span>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="conteudo">
+
+        <button class="menu-mobile" onclick="alternarMenu()">
+            ☰ Menu
+        </button>
+
+        <header class="topo">
+            <h2>Agenda</h2>
+            <span class="usuario">Administrador</span>
+        </header>
+
+        <main>
+
+            <section class="cabecalho">
+                <div>
+                    <h1>Agenda de Serviços</h1>
+                    <p>Gerencie seus compromissos e atendimentos.</p>
+                </div>
+
+                <button class="botao-principal"
+                    onclick="novoAgendamento()">
+                    + Novo agendamento
+                </button>
+            </section>
+
+            <section class="indicadores">
+
+                <div class="indicador">
+                    <p>Agendamentos hoje</p>
+                    <h2 id="totalHoje">0</h2>
+                </div>
+
+                <div class="indicador">
+                    <p>Confirmados</p>
+                    <h2 id="totalConfirmados">0</h2>
+                </div>
+
+                <div class="indicador">
+                    <p>Pendentes</p>
+                    <h2 id="totalPendentes">0</h2>
+                </div>
+
+            </section>
+
+            <section class="agenda">
+
+                <!-- CALENDÁRIO -->
+
+                <div class="painel">
+
+                    <div class="painel-titulo">
+
+                        <h3 id="mesAno"></h3>
+
+                        <div class="navegacao">
+                            <button onclick="mudarMes(-1)">❮</button>
+                            <button onclick="mudarMes(1)">❯</button>
+                        </div>
+
+                    </div>
+
+                    <div class="calendario" id="calendario"></div>
+
+                </div>
+
+                <!-- LISTA DE AGENDAMENTOS -->
+
+                <div class="painel">
+
+                    <div class="painel-titulo">
+                        <h3 id="tituloDia">Compromissos</h3>
+                    </div>
+
+                    <div class="lista" id="listaCompromissos"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+
+    const hoje = new Date();
+
+    let anoAtual = hoje.getFullYear();
+    let mesAtual = hoje.getMonth();
+    let diaSelecionado = hoje.getDate();
+
+    const agendamentos = [
+        {
+            dia: hoje.getDate(),
+            mes: hoje.getMonth(),
+            ano: hoje.getFullYear(),
+            hora: "09:00",
+            cliente: "Carlos Mendes",
+            servico: "Manutenção preventiva",
+            status: "Confirmado"
+        },
+        {
+            dia: hoje.getDate(),
+            mes: hoje.getMonth(),
+            ano: hoje.getFullYear(),
+            hora: "10:30",
+            cliente: "Mariana Costa",
+            servico: "Instalação",
+            status: "Pendente"
+        },
+        {
+            dia: hoje.getDate(),
+            mes: hoje.getMonth(),
+            ano: hoje.getFullYear(),
+            hora: "14:00",
+            cliente: "Roberto Silva",
+            servico: "Revisão técnica",
+            status: "Confirmado"
+        }
+    ];
+
+    function alternarMenu() {
+        document.getElementById("menu").classList.toggle("aberto");
+    }
+
+    function mudarMes(diferenca) {
+        mesAtual += diferenca;
+
+        if (mesAtual > 11) {
+            mesAtual = 0;
+            anoAtual++;
+        }
+
+        if (mesAtual < 0) {
+            mesAtual = 11;
+            anoAtual--;
+        }
+
+        diaSelecionado = 1;
+
+        renderizarCalendario();
+    }
+
+    function renderizarCalendario() {
+
+        const calendario = document.getElementById("calendario");
+
+        calendario.innerHTML = "";
+
+        const nomesMeses = [
+            "Janeiro", "Fevereiro", "Março",
+            "Abril", "Maio", "Junho",
+            "Julho", "Agosto", "Setembro",
+            "Outubro", "Novembro", "Dezembro"
+        ];
+
+        document.getElementById("mesAno").textContent =
+            nomesMeses[mesAtual] + " de " + anoAtual;
+
+        document.getElementById("tituloDia").textContent =
+            "Dia " + diaSelecionado;
+
+        const diasSemana = [
+            "Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"
+        ];
+
+        diasSemana.forEach(function(dia) {
+
+            const elemento = document.createElement("div");
+
+            elemento.className = "dia-semana";
+            elemento.textContent = dia;
+
+            calendario.appendChild(elemento);
+
+        });
+
+        const primeiroDia = new Date(
+            anoAtual, mesAtual, 1
+        ).getDay();
+
+        const quantidadeDias = new Date(
+            anoAtual, mesAtual + 1, 0
+        ).getDate();
+
+        for (let l = 0; l < primeiroDia; l++) {
+
+            const vazio = document.createElement("div");
+
+            vazio.className = "dia vazio";
+
+            calendario.appendChild(vazio);
+
+        }
+
+        for (let c = 1; c <= quantidadeDias; c++) {
+
+            const elemento = document.createElement("div");
+
+            elemento.className = "dia";
+            elemento.textContent = c;
+
+            if (
+                c === hoje.getDate() &&
+                mesAtual === hoje.getMonth() &&
+                anoAtual === hoje.getFullYear()
+            ) {
+                elemento.classList.add("hoje");
+            }
+
+            if (c === diaSelecionado) {
+                elemento.classList.add("selecionado");
+            }
+
+            elemento.onclick = function() {
+
+                diaSelecionado = c;
+
+                renderizarCalendario();
+
+            };
+
+            const temAgendamento = agendamentos.some(function(item) {
+
+                return item.dia === c &&
+                    item.mes === mesAtual &&
+                    item.ano === anoAtual;
+
+            });
+
+            if (temAgendamento) {
+                elemento.style.fontWeight = "bold";
+                elemento.style.textDecoration = "underline";
+            }
+
+            calendario.appendChild(elemento);
+
+        }
+
+        renderizarCompromissos();
+        atualizarIndicadores();
+
+    }
+
+    function renderizarCompromissos() {
+
+        const lista = document.getElementById("listaCompromissos");
+
+        lista.innerHTML = "";
+
+        const encontrados = agendamentos.filter(function(item) {
+
+            return item.dia === diaSelecionado &&
+                item.mes === mesAtual &&
+                item.ano === anoAtual;
+
+        });
+
+        if (encontrados.length === 0) {
+
+            lista.innerHTML =
+                '<div class="vazio-lista">Nenhum compromisso nesta data.</div>';
+
+            return;
+
+        }
+
+        encontrados.sort(function(a, b) {
+
+            return a.hora.localeCompare(b.hora);
+
+        });
+
+        encontrados.forEach(function(item) {
+
+            const compromisso = document.createElement("div");
+
+            compromisso.className = "compromisso";
+
+            let classeStatus = "pendente";
+
+            if (item.status === "Confirmado") {
+                classeStatus = "confirmado";
+            }
+
+            if (item.status === "Cancelado") {
+                classeStatus = "cancelado";
+            }
+
+            compromisso.innerHTML = `
+                <h3>${item.hora} - ${item.cliente}</h3>
+                <p>Serviço: ${item.servico}</p>
+                <span class="status ${classeStatus}">
+                    ${item.status}
+                </span>
+            `;
+
+            lista.appendChild(compromisso);
+
+        });
+
+    }
+
+    function atualizarIndicadores() {
+
+        const doDia = agendamentos.filter(function(item) {
+
+            return item.dia === hoje.getDate() &&
+                item.mes === hoje.getMonth() &&
+                item.ano === hoje.getFullYear();
+
+        });
+
+        document.getElementById("totalHoje").textContent =
+            doDia.length;
+
+        document.getElementById("totalConfirmados").textContent =
+            agendamentos.filter(function(item) {
+                return item.status === "Confirmado";
+            }).length;
+
+        document.getElementById("totalPendentes").textContent =
+            agendamentos.filter(function(item) {
+                return item.status === "Pendente";
+            }).length;
+
+    }
+
+    function novoAgendamento() {
+
+        alert("Protótipo demonstrativo: formulário de novo agendamento será implementado.");
+
+    }
+
+    renderizarCalendario();
+
+</script>
+
+</body>
+</html>

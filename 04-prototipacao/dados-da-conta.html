@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados da Conta | NaHoraCerta</title>
+
+<style>
+
+    :root {
+        --navy: #172554;
+        --blue: #2563EB;
+        --background: #F5F7FA;
+        --white: #FFFFFF;
+        --text: #1E293B;
+        --muted: #64748B;
+        --border: #E2E8F0;
+        --green: #16A34A;
+        --red: #DC2626;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--text);
+    }
+
+    /* MENU LATERAL */
+
+    .menu {
+        width: 250px;
+        background: var(--navy);
+        color: var(--white);
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        padding: 25px 18px;
+        z-index: 100;
+        transition: transform 0.3s;
+    }
+
+    .logo {
+        padding: 8px 10px 30px;
+        font-size: 23px;
+    }
+
+    .logo h2 {
+        font-size: 24px;
+    }
+
+    .logo span {
+        color: #60A5FA;
+    }
+
+    .logo p {
+        font-size: 11px;
+        color: #CBD5E1;
+        margin-top: 5px;
+    }
+
+    .menu-titulo {
+        color: #94A3B8;
+        font-size: 11px;
+        text-transform: uppercase;
+        margin: 15px 10px 12px;
+        letter-spacing: 1px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 12px;
+        margin-bottom: 5px;
+        border-radius: 7px;
+        color: #CBD5E1;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .menu a:hover,
+    .menu a.ativo {
+        background: var(--blue);
+        color: var(--white);
+    }
+
+    .menu-icone {
+        width: 22px;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .menu-rodape {
+        position: absolute;
+        bottom: 25px;
+        left: 18px;
+        right: 18px;
+        border-top: 1px solid #334155;
+        padding-top: 15px;
+    }
+
+    /* CONTEÚDO */
+
+    .conteudo {
+        width: calc(100% - 250px);
+        margin-left: 250px;
+        min-height: 100vh;
+    }
+    .conteudo2 {
+        padding: 20px;
+        min-height: 100vh;
+        margin-top: 20px;
+    }
+
+    /* CABEÇALHO */
+
+    .cabecalho {
+        height: 75px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+    }
+
+    .cabecalho-esquerda {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .cabecalho h2 {
+        font-size: 19px;
+        color: var(--navy);
+    }
+
+    .usuario {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: #DBEAFE;
+        color: var(--blue);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    .usuario-info strong {
+        display: block;
+        font-size: 13px;
+    }
+
+    .usuario-info span {
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .botao-menu {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 25px;
+        color: var(--navy);
+        cursor: pointer;
+        padding: 0;
+    }
+
+    /* ÁREA PRINCIPAL */
+
+    .principal {
+        padding: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .boas-vindas {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        gap: 15px;
+    }
+
+    .boas-vindas h1 {
+        color: var(--navy);
+        font-size: 25px;
+        margin-bottom: 7px;
+    }
+
+    .boas-vindas p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* BOTÕES */
+
+    button {
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+    }
+
+    .botao {
+        border: none;
+        border-radius: 7px;
+        padding: 12px 17px;
+        font-size: 13px;
+        transition: 0.2s;
+    }
+
+    .botao-azul {
+        background: var(--blue);
+        color: white;
+    }
+
+    .botao-azul:hover {
+        background: #1D4ED8;
+    }
+
+    .botao-cinza {
+        background: #F1F5F9;
+        color: var(--text);
+    }
+
+    .botao-perigo {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    /* CARDS */
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+        font-size: 17px;
+        color: var(--navy);
+        margin-bottom: 8px;
+    }
+
+    .descricao {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 22px;
+        line-height: 1.5;
+    }
+
+    /* FORMULÁRIOS */
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .campo.completo {
+        grid-column: 1 / -1;
+    }
+
+    .campo label {
+        font-size: 13px;
+        font-weight: bold;
+        color: var(--text);
+    }
+
+    .campo input,
+    .campo select {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        font-size: 13px;
+        outline: none;
+        background: white;
+        color: var(--text);
+        min-width: 0;
+    }
+
+    .campo input:focus,
+    .campo select:focus {
+        border-color: var(--blue);
+    }
+
+    .campo input:disabled {
+        background: #F1F5F9;
+        color: var(--muted);
+        cursor: not-allowed;
+    }
+
+    .ajuda {
+        font-size: 12px;
+        color: #94A3B8;
+        line-height: 1.4;
+    }
+
+    /* AÇÕES DO FORMULÁRIO */
+
+    .acoes {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+    }
+
+    .btn-principal {
+        background: var(--blue);
+        color: white;
+        border: none;
+        border-radius: 7px;
+        padding: 12px 18px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .btn-principal:hover {
+        background: #1D4ED8;
+    }
+
+    .btn-secundario {
+        background: #E2E8F0;
+        color: #334155;
+        border: none;
+        border-radius: 7px;
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+    .btn-perigo {
+        background: #FEE2E2;
+        color: #B91C1C;
+        border: none;
+        border-radius: 7px;
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+    /* SEGURANÇA */
+
+    .seguranca-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .seguranca-item:last-child {
+        border-bottom: none;
+    }
+
+    .seguranca-item strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: var(--text);
+    }
+
+    .seguranca-item p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+    }
+
+    .status {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* MENSAGENS */
+
+    .mensagem {
+        display: none;
+        padding: 12px;
+        border-radius: 7px;
+        background: #DCFCE7;
+        color: #166534;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+
+    /* RODAPÉ */
+
+    .rodape {
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 1100px) {
+
+        .principal {
+            padding: 25px;
+        }
+
+    }
+
+    @media (max-width: 800px) {
+
+        .menu {
+            transform: translateX(-100%);
+        }
+
+        .menu.aberto {
+            transform: translateX(0);
+        }
+
+        .conteudo {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .botao-menu {
+            display: block;
+        }
+
+        .cabecalho {
+            padding: 0 20px;
+        }
+
+        .principal {
+            padding: 22px;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .usuario-info {
+            display: none;
+        }
+
+        .cabecalho {
+            padding: 0 15px;
+        }
+
+        .cabecalho h2 {
+            font-size: 16px;
+        }
+
+        .boas-vindas {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .boas-vindas h1 {
+            font-size: 22px;
+        }
+
+        .principal {
+            padding: 18px 14px;
+        }
+
+        .card {
+            padding: 17px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .campo.completo {
+            grid-column: auto;
+        }
+
+        .seguranca-item {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .acoes {
+            flex-direction: column;
+        }
+
+        .acoes button {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENU -->
+
+    
+    <aside class="menu" id="menu">
+
+        <div class="logo">
+            <h2>NaHora<span>Certa</span></h2>
+            <p>Gestão inteligente de serviços</p>
+        </div>
+
+        <div class="menu-titulo">Principal</div>
+
+        <a href="dashboard.html">
+            <span class="menu-icone">▦</span>
+            Dashboard
+        </a>
+
+        <a href="clientes.html">
+            <span class="menu-icone">♙</span>
+            Clientes
+        </a>
+
+        <a href="agenda.html">
+            <span class="menu-icone">▣</span>
+            Agenda
+        </a>
+
+        <a href="servicos.html">
+            <span class="menu-icone">⚙</span>
+            Serviços
+        </a>
+
+        <a href="financeiro.html">
+            <span class="menu-icone">R$</span>
+            Financeiro
+        </a>
+
+        <div class="menu-rodape">
+
+            <a href="dados-da-conta.html"  class="ativo">
+                <span class="menu-icone">🛠️</span>
+                Dados da conta
+            </a>
+            <a href="index.html">
+                <span class="menu-icone">⇥</span>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <!-- CABEÇALHO -->
+
+            <header class="cabecalho">
+
+                <div class="cabecalho-esquerda">
+
+                    <button class="botao-menu" id="botaoMenu">
+                        ☰
+                    </button>
+
+                    <h2>Dashboard</h2>
+
+                </div>
+
+                <div class="usuario">
+
+                    <div class="usuario-info">
+
+                        <strong>Minha Empresa</strong>
+
+                        <span>Administrador</span>
+
+                    </div>
+
+                    <div class="avatar">
+                        JP
+                    </div>
+
+                </div>
+
+            </header>
+
+        <section class="conteudo2">
+
+            <h1 class="titulo">Dados da conta</h1>
+
+            <p class="subtitulo">
+                Gerencie suas informações pessoais, empresa e segurança.
+            </p>
+
+            <!-- DADOS PESSOAIS -->
+
+            <div class="card">
+
+                <h2>Informações pessoais</h2>
+
+                <p class="descricao">
+                    Dados do responsável pela conta.
+                </p>
+
+                <form id="formPessoal">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome"
+                                   value="João da Silva" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email"
+                                   value="joao@email.com" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone"
+                                   value="(24) 99999-9999">
+                        </div>
+
+                        <div class="campo">
+                            <label for="cpf">CPF</label>
+                            <input type="text" id="cpf"
+                                   value="000.000.000-00">
+                        </div>
+
+                    </div>
+
+                    <div class="acoes">
+                        <button type="submit" class="btn-principal">
+                            Salvar alterações
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="mensagem" id="mensagemPessoal">
+                    Dados pessoais atualizados com sucesso.
+                </div>
+
+            </div>
+
+            <!-- DADOS DA EMPRESA -->
+
+            <div class="card">
+
+                <h2>Dados da empresa</h2>
+
+                <p class="descricao">
+                    Informações do estabelecimento ou negócio.
+                </p>
+
+                <form id="formEmpresa">
+
+                    <div class="form-grid">
+
+                        <div class="campo">
+                            <label for="empresa">Nome da empresa</label>
+                            <input type="text" id="empresa"
+                                   value="Minha Empresa">
+                        </div>
+
+                        <div class="campo">
+                            <label for="cnpj">CNPJ</label>
+                            <input type="text" id="cnpj"
+                                   placeholder="00.000.000/0000-00">
+                        </div>
+
+                        <div class="campo">
+                            <label for="ramo">Ramo de atividade</label>
+                            <select id="ramo">
+                                <option value="">Selecione</option>
+                                <option>Beleza e estética</option>
+                                <option>Assistência técnica</option>
+                                <option>Serviços gerais</option>
+                                <option>Consultoria</option>
+                                <option>Saúde</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade"
+                                   placeholder="Sua cidade">
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="endereco">Endereço</label>
+                            <input type="text" id="endereco"
+                                   placeholder="Rua, número e bairro">
+                        </div>
+
+                    </div>
+
+                    <div class="acoes">
+                        <button type="submit" class="btn-principal">
+                            Salvar empresa
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="mensagem" id="mensagemEmpresa">
+                    Dados da empresa atualizados com sucesso.
+                </div>
+
+            </div>
+
+            <!-- ALTERAÇÃO DE SENHA -->
+
+            <div class="card">
+
+                <h2>Alterar senha</h2>
+
+                <p class="descricao">
+                    Utilize uma senha segura para proteger sua conta.
+                </p>
+
+                <form id="formSenha">
+
+                    <div class="form-grid">
+
+                        <div class="campo completo">
+                            <label for="senhaAtual">Senha atual</label>
+                            <input type="password" id="senhaAtual"
+                                   placeholder="Digite sua senha atual" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="novaSenha">Nova senha</label>
+                            <input type="password" id="novaSenha"
+                                   placeholder="Digite a nova senha" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmarSenha">Confirmar nova senha</label>
+                            <input type="password" id="confirmarSenha"
+                                   placeholder="Repita a nova senha" required>
+                        </div>
+
+                    </div>
+
+                    <div class="acoes">
+                        <button type="submit" class="btn-principal">
+                            Alterar senha
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="mensagem" id="mensagemSenha"></div>
+
+            </div>
+
+            <!-- SEGURANÇA -->
+
+            <div class="card">
+
+                <h2>Segurança da conta</h2>
+
+                <p class="descricao">
+                    Consulte as informações de proteção da sua conta.
+                </p>
+
+                <div class="seguranca-item">
+
+                    <div>
+                        <strong>Status da conta</strong>
+                        <p>Conta cadastrada no sistema.</p>
+                    </div>
+
+                    <span class="status">Ativa</span>
+
+                </div>
+
+                <div class="seguranca-item">
+
+                    <div>
+                        <strong>E-mail cadastrado</strong>
+                        <p>Endereço de e-mail utilizado no acesso.</p>
+                    </div>
+
+                    <span class="status">Informado</span>
+
+                </div>
+
+                <div class="seguranca-item">
+
+                    <div>
+                        <strong>Excluir conta</strong>
+                        <p>Solicite a exclusão da sua conta e dos dados associados.</p>
+                    </div>
+
+                    <button class="btn-perigo" onclick="confirmarExclusao()">
+                        Excluir conta
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    // MENU MOBILE
+
+    function abrirMenu() {
+
+        document.getElementById("sidebar")
+            .classList.toggle("aberto");
+
+    }
+
+
+    // DADOS PESSOAIS
+
+    document.getElementById("formPessoal")
+        .addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            document.getElementById("mensagemPessoal")
+                .style.display = "block";
+
+        });
+
+
+    // DADOS DA EMPRESA
+
+    document.getElementById("formEmpresa")
+        .addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            document.getElementById("mensagemEmpresa")
+                .style.display = "block";
+
+        });
+
+
+    // ALTERAÇÃO DE SENHA
+
+    document.getElementById("formSenha")
+        .addEventListener("submit", function(evento) {
+
+            evento.preventDefault();
+
+            const senhaAtual =
+                document.getElementById("senhaAtual").value;
+
+            const novaSenha =
+                document.getElementById("novaSenha").value;
+
+            const confirmarSenha =
+                document.getElementById("confirmarSenha").value;
+
+            const mensagem =
+                document.getElementById("mensagemSenha");
+
+            if (novaSenha.length < 8) {
+
+                mensagem.textContent =
+                    "A nova senha deve possuir pelo menos 8 caracteres.";
+
+                mensagem.style.display = "block";
+                mensagem.style.background = "#FEE2E2";
+                mensagem.style.color = "#B91C1C";
+
+                return;
+
+            }
+
+            if (novaSenha !== confirmarSenha) {
+
+                mensagem.textContent =
+                    "As senhas informadas não são iguais.";
+
+                mensagem.style.display = "block";
+                mensagem.style.background = "#FEE2E2";
+                mensagem.style.color = "#B91C1C";
+
+                return;
+
+            }
+
+            mensagem.textContent =
+                "Protótipo demonstrativo: alteração de senha ainda não conectada.";
+
+            mensagem.style.display = "block";
+            mensagem.style.background = "#DCFCE7";
+            mensagem.style.color = "#166534";
+
+        });
+
+
+    // EXCLUSÃO DE CONTA
+
+    function confirmarExclusao() {
+
+        const confirmar = confirm(
+            "Tem certeza que deseja solicitar a exclusão da conta?"
+        );
+
+        if (confirmar) {
+
+            alert(
+                "Protótipo demonstrativo: exclusão de conta ainda não conectada."
+            );
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

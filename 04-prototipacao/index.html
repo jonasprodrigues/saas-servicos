@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+    <title>NaHoraCerta | Login</title>
+
+    <style>
+        :root {
+            --navy: #172554;
+            --blue: #2563EB;
+            --background: #F5F7FA;
+            --white: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        .pagina {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 70% 30%;
+        }
+
+        /* APRESENTAÇÃO */
+
+        .apresentacao {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: #EAF1FF;
+        }
+
+        .imagem-apresentacao {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+        }
+
+        /* LOGIN */
+
+        .area-login {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            background: var(--white);
+        }
+
+        .cartao-login {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .marca {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .marca h1 {
+            color: var(--navy);
+            font-size: 30px;
+        }
+
+        .marca h1 span {
+            color: var(--blue);
+        }
+
+        .marca p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .titulo-login {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .titulo-login h2 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .titulo-login p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .campo {
+            margin-bottom: 21px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .campo input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .campo input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .senha-container {
+            position: relative;
+        }
+
+        .senha-container input {
+            padding-right: 78px;
+        }
+
+        .botao-senha {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--blue);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .opcoes-login {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0 26px;
+            font-size: 12px;
+        }
+
+        .lembrar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .lembrar input {
+            accent-color: var(--blue);
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .botao-entrar {
+            width: 100%;
+            height: 49px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--blue);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .botao-entrar:hover {
+            background: #1D4ED8;
+        }
+
+        .cadastro {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .cadastro a {
+            margin-left: 4px;
+            font-weight: 700;
+        }
+
+        .seguranca {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            margin-top: 38px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .mensagem {
+            display: none;
+            margin-top: 16px;
+            padding: 11px;
+            border-radius: 7px;
+            background: #EFF6FF;
+            color: var(--navy);
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .pagina {
+                grid-template-columns: 60% 40%;
+            }
+
+            .area-login {
+                padding: 24px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+            .pagina {
+                display: block;
+            }
+
+            .apresentacao {
+                display: none;
+            }
+
+            .area-login {
+                min-height: 100vh;
+                padding: 28px 22px;
+            }
+
+            .cartao-login {
+                max-width: 430px;
+            }
+
+            .marca {
+                margin-bottom: 42px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .area-login {
+                padding: 24px 16px;
+            }
+
+            .opcoes-login {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="pagina">
+
+        <!-- APRESENTAÇÃO: 70% DESKTOP -->
+
+        <section class="apresentacao">
+
+            <img
+                class="imagem-apresentacao"
+                src="nahoracerta-hero.png"
+                alt="Organização e eficiência para seu negócio"
+            >
+
+        </section>
+
+        <!-- LOGIN: 30% DESKTOP -->
+
+        <section class="area-login">
+
+            <div class="cartao-login">
+
+                <header class="marca">
+
+                    <h1>NaHora<span>Certa</span></h1>
+
+                    <p>Sua empresa sempre em dia</p>
+
+                </header>
+
+                <div class="titulo-login">
+
+                    <h2>Bem-vindo!</h2>
+
+                    <p>
+                        Entre com seus dados para acessar sua conta.
+                    </p>
+
+                </div>
+
+                <form id="formLogin">
+
+                    <div class="campo">
+
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seu@email.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="senha">Senha</label>
+
+                        <div class="senha-container">
+
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="botao-senha"
+                                id="botaoSenha"
+                            >
+                                Mostrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="opcoes-login">
+
+                        <label class="lembrar">
+
+                            <input type="checkbox" id="lembrar">
+
+                            Lembrar-me
+
+                        </label>
+
+                        <a href="#" id="linkRecuperar">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+                    <button type="submit" class="botao-entrar">
+                        Entrar
+                    </button>
+
+                    <p class="mensagem" id="mensagem"></p>
+
+                </form>
+
+                <div class="cadastro">
+
+                    Não possui uma conta?
+
+                    <a href="#" id="linkCadastro">
+                        Criar conta
+                    </a>
+
+                </div>
+
+                <div class="seguranca">
+
+                    <span>&#128274;</span>
+
+                    <span>Seus dados estão protegidos</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const formulario = document.getElementById("formLogin");
+
+        const campoSenha = document.getElementById("senha");
+
+        const botaoSenha = document.getElementById("botaoSenha");
+
+        const mensagem = document.getElementById("mensagem");
+
+
+        // MOSTRAR E OCULTAR SENHA
+
+        botaoSenha.addEventListener("click", function () {
+
+            if (campoSenha.type === "password") {
+
+                campoSenha.type = "text";
+
+                botaoSenha.textContent = "Ocultar";
+
+            } else {
+
+                campoSenha.type = "password";
+
+                botaoSenha.textContent = "Mostrar";
+
+            }
+
+        });
+
+
+        // LOGIN DEMONSTRATIVO
+
+        formulario.addEventListener("submit", function (evento) {
+
+            evento.preventDefault();
+            /*
+            mensagem.textContent =
+                "Protótipo demonstrativo: autenticação ainda não conectada.";
+
+            mensagem.style.display = "block";
+            */
+
+            
+            window.location.href = "dashboard.html";
+
+        });
+
+
+        // RECUPERAÇÃO DE SENHA
+
+        document.getElementById("linkRecuperar")
+            .addEventListener("click", function (evento) {
+
+                evento.preventDefault();
+
+                alert("Tela de recuperação de senha será implementada.");
+
+            });
+
+
+        // CRIAR CONTA
+
+        document.getElementById("linkCadastro")
+            .addEventListener("click", function (evento) {
+
+                evento.preventDefault();
+
+                alert("Tela de cadastro será implementada.");
+
+            });
+
+    </script>
+
+</body>
+</html>

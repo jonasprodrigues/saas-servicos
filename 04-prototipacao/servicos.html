@@ -1,0 +1,1840 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaHoraCerta | Ordens de Serviço</title>
+
+<style>
+:root {
+    --navy: #172554;
+    --blue: #2563EB;
+    --background: #F5F7FA;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --green: #16A34A;
+    --red: #DC2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* MENU */
+
+.menu {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 25px 18px;
+    z-index: 100;
+    transition: transform .3s;
+}
+
+.logo {
+    padding: 8px 10px 30px;
+}
+
+.logo h2 {
+    font-size: 24px;
+}
+
+.logo span {
+    color: #60A5FA;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #CBD5E1;
+    margin-top: 5px;
+}
+
+.menu-titulo {
+    color: #94A3B8;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 15px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    color: #CBD5E1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: var(--blue);
+    color: white;
+}
+
+.menu-icone {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.menu-rodape {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    border-top: 1px solid #334155;
+    padding-top: 15px;
+}
+
+.overlay-menu {
+    display: none;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+.cabecalho {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.cabecalho-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho h2 {
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #DBEAFE;
+    color: var(--blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.usuario-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.usuario-info span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.botao-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+/* PRINCIPAL */
+
+.principal {
+    padding: 30px;
+}
+
+.boas-vindas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.boas-vindas h1 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.boas-vindas p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BOTÕES */
+
+.botao {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.botao-azul {
+    background: var(--blue);
+    color: white;
+}
+
+.botao-azul:hover {
+    background: #1D4ED8;
+}
+
+.botao-cinza {
+    background: #F1F5F9;
+    color: var(--text);
+}
+
+.botao-cinza:hover {
+    background: #E2E8F0;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-titulo {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-icone {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.icone-azul { background: #DBEAFE; }
+.icone-verde { background: #DCFCE7; }
+.icone-roxo { background: #EDE9FE; }
+.icone-laranja { background: #FFEDD5; }
+
+.card-valor {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.card-descricao {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* FILTROS */
+
+.filtros {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.campo input,
+.campo select {
+    height: 42px;
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--blue);
+}
+
+.filtro-pesquisa {
+    flex: 1;
+}
+
+/* KANBAN */
+
+.painel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.painel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.titulo-secao {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.quantidade {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.kanban {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(245px, 1fr));
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    align-items: start;
+}
+
+.coluna {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    min-height: 350px;
+    padding: 12px;
+}
+
+.coluna-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--cor);
+}
+
+.coluna-titulo {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.coluna-contador {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.lista-cartoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 280px;
+}
+
+.cartao {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px;
+    box-shadow: 0 2px 5px rgba(15,23,42,.04);
+}
+
+.cartao:hover {
+    border-color: #93C5FD;
+}
+
+.cartao-id {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.cartao h4 {
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.cartao-cliente {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.cartao-veiculo {
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 6px;
+    padding: 9px;
+    margin-bottom: 9px;
+}
+
+.cartao-modelo {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.cartao-placa {
+    font-size: 12px;
+    color: #1D4ED8;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.cartao-detalhes {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.cartao-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    gap: 5px;
+}
+
+.cartao-preco {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.cartao-data {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.cartao-acoes {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.cartao-acoes button {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.acao-editar {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.acao-mover {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.acao-excluir {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.vazio {
+    color: #94A3B8;
+    font-size: 11px;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+/* MODAL */
+
+.modal-fundo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-fundo.aberto {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 680px;
+    border-radius: 12px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-topo h2 {
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.modal-subtitulo {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.fechar {
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.formulario .campo input,
+.formulario .campo select,
+.formulario .campo textarea {
+    width: 100%;
+}
+
+.separador-formulario {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--blue);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-top: 8px;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:1100px) {
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:800px) {
+    .menu {
+        transform: translateX(-100%);
+    }
+
+    .menu.aberto {
+        transform: translateX(0);
+    }
+
+    .overlay-menu.aberto {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15,23,42,.45);
+        z-index: 90;
+    }
+
+    .conteudo {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .botao-menu {
+        display: block;
+    }
+
+    .cabecalho {
+        padding: 0 20px;
+    }
+
+    .principal {
+        padding: 22px;
+    }
+
+    .kanban {
+        grid-template-columns: repeat(6, minmax(260px, 1fr));
+    }
+}
+
+@media(max-width:480px) {
+    .usuario-info {
+        display: none;
+    }
+
+    .cabecalho h2 {
+        font-size: 16px;
+    }
+
+    .principal {
+        padding: 18px 12px;
+    }
+
+    .boas-vindas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .boas-vindas button {
+        width: 100%;
+    }
+
+    .indicadores {
+        gap: 9px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .card-valor {
+        font-size: 20px;
+    }
+
+    .card-titulo {
+        font-size: 11px;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .painel {
+        padding: 12px;
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo,
+    .separador-formulario {
+        grid-column: auto;
+    }
+
+    .modal {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<aside class="menu" id="menu">
+
+    <div class="logo">
+        <h2>NaHora<span>Certa</span></h2>
+        <p>Gestão inteligente de serviços</p>
+    </div>
+
+    <div class="menu-titulo">Principal</div>
+
+    <a href="dashboard.html">
+        <span class="menu-icone">▦</span>
+        Dashboard
+    </a>
+
+    <a href="clientes.html">
+        <span class="menu-icone">♙</span>
+        Clientes
+    </a>
+
+    <a href="agenda.html">
+        <span class="menu-icone">▣</span>
+        Agenda
+    </a>
+
+    <a href="servicos.html" class="ativo">
+        <span class="menu-icone">⚙</span>
+        Serviços
+    </a>
+
+    <a href="financeiro.html">
+        <span class="menu-icone">R$</span>
+        Financeiro
+    </a>
+
+    <div class="menu-rodape">
+
+        <a href="dados-da-conta.html">
+            <span class="menu-icone">🛠️</span>
+            Dados da conta
+        </a>
+
+        <a href="index.html">
+            <span class="menu-icone">⇥</span>
+            Sair do sistema
+        </a>
+
+    </div>
+
+</aside>
+
+<div class="overlay-menu" id="overlayMenu" onclick="alternarMenu()"></div>
+
+<!-- CONTEÚDO -->
+
+<div class="conteudo">
+
+<header class="cabecalho">
+
+    <div class="cabecalho-esquerda">
+
+        <button class="botao-menu" onclick="alternarMenu()">
+            ☰
+        </button>
+
+        <h2>Ordens de serviço</h2>
+
+    </div>
+
+    <div class="usuario">
+
+        <div class="avatar">AD</div>
+
+        <div class="usuario-info">
+            <strong>Administrador</strong>
+            <span>Gestor do sistema</span>
+        </div>
+
+    </div>
+
+</header>
+
+<main class="principal">
+
+    <section class="boas-vindas">
+
+        <div>
+            <h1>Oficina mecânica</h1>
+            <p>Gerencie os veículos e acompanhe suas ordens de serviço.</p>
+        </div>
+
+        <button class="botao botao-azul" onclick="abrirModal()">
+            + Nova ordem de serviço
+        </button>
+
+    </section>
+
+    <!-- INDICADORES -->
+
+    <section class="indicadores">
+
+        <div class="card">
+            <div class="card-topo">
+                <span class="card-titulo">Total de OS</span>
+                <div class="card-icone icone-azul">⚙</div>
+            </div>
+            <div class="card-valor" id="totalServicos">0</div>
+            <div class="card-descricao">Ordens cadastradas</div>
+        </div>
+
+        <div class="card">
+            <div class="card-topo">
+                <span class="card-titulo">Em andamento</span>
+                <div class="card-icone icone-roxo">◷</div>
+            </div>
+            <div class="card-valor" id="totalAndamento">0</div>
+            <div class="card-descricao">Veículos em atendimento</div>
+        </div>
+
+        <div class="card">
+            <div class="card-topo">
+                <span class="card-titulo">Concluídos</span>
+                <div class="card-icone icone-verde">✓</div>
+            </div>
+            <div class="card-valor" id="totalConcluidos">0</div>
+            <div class="card-descricao">Aguardando retirada ou pagos</div>
+        </div>
+
+        <div class="card">
+            <div class="card-topo">
+                <span class="card-titulo">Valor recebido</span>
+                <div class="card-icone icone-laranja">R$</div>
+            </div>
+            <div class="card-valor" id="totalRecebido">R$ 0,00</div>
+            <div class="card-descricao">Pagamentos confirmados</div>
+        </div>
+
+    </section>
+
+    <!-- FILTROS -->
+
+    <section class="filtros">
+
+        <div class="campo filtro-pesquisa">
+            <label for="pesquisa">Pesquisar ordem de serviço</label>
+            <input
+                type="search"
+                id="pesquisa"
+                placeholder="OS, placa, cliente ou veículo..."
+                oninput="renderizarKanban()"
+            >
+        </div>
+
+        <div class="campo">
+            <label for="filtroStatus">Etapa</label>
+            <select id="filtroStatus" onchange="renderizarKanban()">
+                <option value="">Todas as etapas</option>
+                <option value="Em avaliação">Em avaliação</option>
+                <option value="Orçamento">Orçamento</option>
+                <option value="Em serviço">Em serviço</option>
+                <option value="Aguardando peça">Aguardando peça</option>
+                <option value="Concluído">Concluído</option>
+                <option value="Pago">Pago</option>
+            </select>
+        </div>
+
+    </section>
+
+    <!-- KANBAN -->
+
+    <section class="painel">
+
+        <div class="painel-topo">
+
+            <h3 class="titulo-secao">Fluxo das ordens de serviço</h3>
+
+            <span class="quantidade" id="quantidadeResultados">
+                0 ordens
+            </span>
+
+        </div>
+
+        <div class="kanban" id="kanban"></div>
+
+    </section>
+
+</main>
+
+<footer class="rodape">
+    NaHoraCerta © 2026 - Todos os direitos reservados.
+</footer>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-fundo" id="modalFundo">
+
+<div class="modal">
+
+    <div class="modal-topo">
+
+        <div>
+            <h2 id="tituloModal">Nova ordem de serviço</h2>
+            <p class="modal-subtitulo">Preencha os dados do cliente, veículo e atendimento.</p>
+        </div>
+
+        <button type="button" class="fechar" onclick="fecharModal()">
+            ×
+        </button>
+
+    </div>
+
+    <form id="formServico">
+
+        <div class="formulario">
+
+            <div class="separador-formulario">
+                DADOS DO CLIENTE
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="cliente">Nome do cliente</label>
+                <input type="text" id="cliente"
+                    placeholder="Nome completo"
+                    required>
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input type="tel" id="telefone"
+                    placeholder="(24) 99999-9999">
+            </div>
+
+            <div class="separador-formulario">
+                DADOS DO VEÍCULO
+            </div>
+
+            <div class="campo">
+                <label for="placa">Placa</label>
+                <input type="text" id="placa"
+                    placeholder="ABC1D23"
+                    maxlength="7"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="marca">Marca</label>
+                <input type="text" id="marca"
+                    placeholder="Ex: Chevrolet"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="modelo">Modelo</label>
+                <input type="text" id="modelo"
+                    placeholder="Ex: Onix"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="ano">Ano</label>
+                <input type="number" id="ano"
+                    placeholder="2020"
+                    min="1900"
+                    max="2100">
+            </div>
+
+            <div class="campo">
+                <label for="quilometragem">Quilometragem</label>
+                <input type="number" id="quilometragem"
+                    placeholder="Ex: 85000"
+                    min="0">
+            </div>
+
+            <div class="campo">
+                <label for="combustivel">Combustível</label>
+                <select id="combustivel">
+                    <option value="">Selecione</option>
+                    <option value="Flex">Flex</option>
+                    <option value="Gasolina">Gasolina</option>
+                    <option value="Etanol">Etanol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="GNV">GNV</option>
+                    <option value="Elétrico">Elétrico</option>
+                    <option value="Híbrido">Híbrido</option>
+                </select>
+            </div>
+
+            <div class="separador-formulario">
+                DADOS DA ORDEM DE SERVIÇO
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="nome">Serviço solicitado</label>
+                <input type="text" id="nome"
+                    placeholder="Ex: Troca de embreagem"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="mecanico">Mecânico responsável</label>
+                <input type="text" id="mecanico"
+                    placeholder="Nome do mecânico">
+            </div>
+
+            <div class="campo">
+                <label for="data">Data de entrada</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="campo">
+                <label for="preco">Valor do orçamento (R$)</label>
+                <input type="number" id="preco"
+                    min="0" step="0.01"
+                    placeholder="250.00" required>
+            </div>
+
+            <div class="campo">
+                <label for="status">Etapa atual</label>
+                <select id="status">
+                    <option value="Em avaliação">Em avaliação</option>
+                    <option value="Orçamento">Orçamento</option>
+                    <option value="Em serviço">Em serviço</option>
+                    <option value="Aguardando peça">Aguardando peça</option>
+                    <option value="Concluído">Concluído</option>
+                    <option value="Pago">Pago</option>
+                </select>
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="descricao">Problema relatado pelo cliente</label>
+                <textarea id="descricao"
+                    placeholder="Descreva o problema informado pelo cliente..."></textarea>
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="observacoes">Diagnóstico / observações</label>
+                <textarea id="observacoes"
+                    placeholder="Descreva o diagnóstico e os serviços que serão realizados..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="modal-botoes">
+
+            <button type="button"
+                class="botao botao-cinza"
+                onclick="fecharModal()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="botao botao-azul">
+                Salvar ordem de serviço
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<script>
+
+// ETAPAS DO KANBAN
+
+const etapas = [
+    { nome: "Em avaliação", cor: "#64748B" },
+    { nome: "Orçamento", cor: "#2563EB" },
+    { nome: "Em serviço", cor: "#7C3AED" },
+    { nome: "Aguardando peça", cor: "#D97706" },
+    { nome: "Concluído", cor: "#16A34A" },
+    { nome: "Pago", cor: "#0F766E" }
+];
+
+// DATA LOCAL
+
+function dataAtual() {
+
+    const data = new Date();
+
+    const ano = data.getFullYear();
+    const mes = String(data.getMonth() + 1).padStart(2, "0");
+    const dia = String(data.getDate()).padStart(2, "0");
+
+    return ano + "-" + mes + "-" + dia;
+}
+
+// DADOS INICIAIS
+
+const dadosIniciais = [
+    {
+        id: 1001,
+        nome: "Troca de óleo e filtros",
+        cliente: "Carlos Henrique",
+        telefone: "(24) 99999-1111",
+        placa: "ABC1D23",
+        marca: "Chevrolet",
+        modelo: "Onix",
+        ano: "2020",
+        quilometragem: "85000",
+        combustivel: "Flex",
+        mecanico: "Roberto",
+        preco: 350,
+        data: dataAtual(),
+        status: "Em avaliação",
+        descricao: "Cliente relata ruído ao ligar o veículo.",
+        observacoes: "Verificar motor e sistema de lubrificação."
+    },
+    {
+        id: 1002,
+        nome: "Revisão do sistema de freios",
+        cliente: "Maria Oliveira",
+        telefone: "(24) 99999-2222",
+        placa: "DEF2G45",
+        marca: "Volkswagen",
+        modelo: "Gol",
+        ano: "2019",
+        quilometragem: "72000",
+        combustivel: "Flex",
+        mecanico: "André",
+        preco: 580,
+        data: dataAtual(),
+        status: "Orçamento",
+        descricao: "Pedal de freio apresentando ruído.",
+        observacoes: "Verificar pastilhas e discos."
+    },
+    {
+        id: 1003,
+        nome: "Substituição da embreagem",
+        cliente: "João Pedro",
+        telefone: "(24) 99999-3333",
+        placa: "GHI3J67",
+        marca: "Fiat",
+        modelo: "Palio",
+        ano: "2015",
+        quilometragem: "110000",
+        combustivel: "Flex",
+        mecanico: "Roberto",
+        preco: 1250,
+        data: dataAtual(),
+        status: "Em serviço",
+        descricao: "Embreagem apresentando dificuldade de acionamento.",
+        observacoes: "Substituição do kit de embreagem."
+    },
+    {
+        id: 1004,
+        nome: "Reparo no sistema de arrefecimento",
+        cliente: "Ana Souza",
+        telefone: "(24) 99999-4444",
+        placa: "JKL4M89",
+        marca: "Ford",
+        modelo: "Ka",
+        ano: "2018",
+        quilometragem: "95000",
+        combustivel: "Flex",
+        mecanico: "André",
+        preco: 890,
+        data: dataAtual(),
+        status: "Aguardando peça",
+        descricao: "Veículo apresentando superaquecimento.",
+        observacoes: "Aguardando chegada da peça."
+    },
+    {
+        id: 1005,
+        nome: "Alinhamento e balanceamento",
+        cliente: "Pedro Santos",
+        telefone: "(24) 99999-5555",
+        placa: "MNO5P12",
+        marca: "Honda",
+        modelo: "Civic",
+        ano: "2017",
+        quilometragem: "68000",
+        combustivel: "Gasolina",
+        mecanico: "Roberto",
+        preco: 220,
+        data: dataAtual(),
+        status: "Concluído",
+        descricao: "Veículo puxando para o lado direito.",
+        observacoes: "Serviço finalizado."
+    },
+    {
+        id: 1006,
+        nome: "Troca de bateria",
+        cliente: "Marcos Lima",
+        telefone: "(24) 99999-6666",
+        placa: "PQR6S34",
+        marca: "Toyota",
+        modelo: "Corolla",
+        ano: "2021",
+        quilometragem: "45000",
+        combustivel: "Flex",
+        mecanico: "André",
+        preco: 480,
+        data: dataAtual(),
+        status: "Pago",
+        descricao: "Veículo não estava dando partida.",
+        observacoes: "Bateria substituída e pagamento confirmado."
+    }
+];
+
+// ARMAZENAMENTO
+
+function carregarServicos() {
+
+    const dados = localStorage.getItem("nahoracerta_servicos");
+
+    if (dados) {
+
+        try {
+            return JSON.parse(dados);
+        } catch (erro) {
+            console.error("Erro ao carregar os dados:", erro);
+        }
+
+    }
+
+    return dadosIniciais;
+}
+
+let servicos = carregarServicos();
+
+let idEdicao = null;
+
+// SALVAR NO NAVEGADOR
+
+function salvarDados() {
+
+    localStorage.setItem(
+        "nahoracerta_servicos",
+        JSON.stringify(servicos)
+    );
+
+}
+
+// MENU MOBILE
+
+function alternarMenu() {
+
+    document.getElementById("menu")
+        .classList.toggle("aberto");
+
+    document.getElementById("overlayMenu")
+        .classList.toggle("aberto");
+
+}
+
+// FORMATAÇÃO DE MOEDA
+
+function formatarPreco(valor) {
+
+    return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+}
+
+// FORMATAÇÃO DE DATA
+
+function formatarData(data) {
+
+    if (!data) {
+        return "";
+    }
+
+    const partes = data.split("-");
+
+    return partes[2] + "/" + partes[1] + "/" + partes[0];
+
+}
+
+// INDICADORES
+
+function atualizarIndicadores() {
+
+    const andamento = servicos.filter(function(item) {
+        return item.status !== "Concluído" &&
+               item.status !== "Pago";
+    });
+
+    const concluidos = servicos.filter(function(item) {
+        return item.status === "Concluído" ||
+               item.status === "Pago";
+    });
+
+    const pagos = servicos.filter(function(item) {
+        return item.status === "Pago";
+    });
+
+    let recebido = 0;
+
+    pagos.forEach(function(item) {
+        recebido += Number(item.preco);
+    });
+
+    document.getElementById("totalServicos").textContent =
+        servicos.length;
+
+    document.getElementById("totalAndamento").textContent =
+        andamento.length;
+
+    document.getElementById("totalConcluidos").textContent =
+        concluidos.length;
+
+    document.getElementById("totalRecebido").textContent =
+        formatarPreco(recebido);
+
+}
+
+// CRIAR CARTÃO
+
+function criarCartao(item, indice) {
+
+    const cartao = document.createElement("div");
+
+    cartao.className = "cartao";
+
+    const topo = document.createElement("div");
+    topo.className = "cartao-id";
+
+    const numero = document.createElement("span");
+    numero.textContent = "OS #" + item.id;
+
+    const data = document.createElement("span");
+    data.textContent = formatarData(item.data);
+
+    topo.appendChild(numero);
+    topo.appendChild(data);
+
+    const titulo = document.createElement("h4");
+    titulo.textContent = item.nome;
+
+    const cliente = document.createElement("div");
+    cliente.className = "cartao-cliente";
+    cliente.textContent = "Cliente: " + item.cliente;
+
+    const veiculo = document.createElement("div");
+    veiculo.className = "cartao-veiculo";
+
+    const modelo = document.createElement("div");
+    modelo.className = "cartao-modelo";
+    modelo.textContent = item.marca + " " + item.modelo;
+
+    const placa = document.createElement("div");
+    placa.className = "cartao-placa";
+    placa.textContent = "PLACA: " + item.placa;
+
+    veiculo.appendChild(modelo);
+    veiculo.appendChild(placa);
+
+    const detalhes = document.createElement("div");
+    detalhes.className = "cartao-detalhes";
+
+    detalhes.textContent =
+        "Ano: " + (item.ano || "Não informado") +
+        " | KM: " + (item.quilometragem || "Não informado") +
+        "\nMecânico: " + (item.mecanico || "Não definido");
+
+    const rodape = document.createElement("div");
+    rodape.className = "cartao-rodape";
+
+    const preco = document.createElement("span");
+    preco.className = "cartao-preco";
+    preco.textContent = formatarPreco(item.preco);
+
+    const tipoValor = document.createElement("span");
+    tipoValor.className = "cartao-data";
+    tipoValor.textContent = "Orçamento";
+
+    rodape.appendChild(preco);
+    rodape.appendChild(tipoValor);
+
+    const acoes = document.createElement("div");
+    acoes.className = "cartao-acoes";
+
+    const editar = document.createElement("button");
+    editar.className = "acao-editar";
+    editar.textContent = "Editar";
+
+    editar.onclick = function() {
+        editarServico(item.id);
+    };
+
+    const excluir = document.createElement("button");
+    excluir.className = "acao-excluir";
+    excluir.textContent = "Excluir";
+
+    excluir.onclick = function() {
+        excluirServico(item.id);
+    };
+
+    acoes.appendChild(editar);
+
+    if (indice < etapas.length - 1) {
+
+        const mover = document.createElement("button");
+
+        mover.className = "acao-mover";
+        mover.textContent = "Avançar →";
+
+        mover.onclick = function() {
+            moverServico(item.id);
+        };
+
+        acoes.appendChild(mover);
+
+    }
+
+    acoes.appendChild(excluir);
+
+    cartao.appendChild(topo);
+    cartao.appendChild(titulo);
+    cartao.appendChild(cliente);
+    cartao.appendChild(veiculo);
+    cartao.appendChild(detalhes);
+    cartao.appendChild(rodape);
+    cartao.appendChild(acoes);
+
+    return cartao;
+
+}
+
+// RENDERIZAR KANBAN
+
+function renderizarKanban() {
+
+    const kanban = document.getElementById("kanban");
+
+    const pesquisa = document.getElementById("pesquisa")
+        .value.trim().toLowerCase();
+
+    const filtro = document.getElementById("filtroStatus").value;
+
+    kanban.innerHTML = "";
+
+    let quantidade = 0;
+
+    etapas.forEach(function(etapa, indice) {
+
+        const coluna = document.createElement("div");
+
+        coluna.className = "coluna";
+
+        const filtrados = servicos.filter(function(item) {
+
+            const textoPesquisa = [
+                item.id,
+                item.nome,
+                item.cliente,
+                item.placa,
+                item.marca,
+                item.modelo,
+                item.mecanico
+            ].join(" ").toLowerCase();
+
+            const correspondePesquisa =
+                textoPesquisa.includes(pesquisa);
+
+            const correspondeEtapa =
+                item.status === etapa.nome;
+
+            const correspondeFiltro =
+                filtro === "" || item.status === filtro;
+
+            return correspondePesquisa &&
+                   correspondeEtapa &&
+                   correspondeFiltro;
+
+        });
+
+        quantidade += filtrados.length;
+
+        const topo = document.createElement("div");
+        topo.className = "coluna-topo";
+        topo.style.setProperty("--cor", etapa.cor);
+
+        const titulo = document.createElement("span");
+        titulo.className = "coluna-titulo";
+        titulo.textContent = etapa.nome;
+
+        const contador = document.createElement("span");
+        contador.className = "coluna-contador";
+        contador.textContent = filtrados.length;
+
+        topo.appendChild(titulo);
+        topo.appendChild(contador);
+
+        const lista = document.createElement("div");
+        lista.className = "lista-cartoes";
+
+        if (filtrados.length === 0) {
+
+            const vazio = document.createElement("div");
+            vazio.className = "vazio";
+            vazio.textContent = "Nenhuma ordem nesta etapa.";
+
+            lista.appendChild(vazio);
+
+        }
+
+        filtrados.forEach(function(item) {
+
+            lista.appendChild(
+                criarCartao(item, indice)
+            );
+
+        });
+
+        coluna.appendChild(topo);
+        coluna.appendChild(lista);
+
+        kanban.appendChild(coluna);
+
+    });
+
+    document.getElementById("quantidadeResultados").textContent =
+        quantidade + (quantidade === 1
+            ? " ordem"
+            : " ordens");
+
+}
+
+// MOVER PARA PRÓXIMA ETAPA
+
+function moverServico(id) {
+
+    const item = servicos.find(function(servico) {
+        return servico.id === id;
+    });
+
+    if (!item) {
+        return;
+    }
+
+    const indice = etapas.findIndex(function(etapa) {
+        return etapa.nome === item.status;
+    });
+
+    if (indice < etapas.length - 1) {
+
+        const proxima = etapas[indice + 1];
+
+        const confirmar = confirm(
+            "Deseja avançar a OS #" + item.id +
+            " para: " + proxima.nome + "?"
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        item.status = proxima.nome;
+
+        atualizarTudo();
+
+    }
+
+}
+
+// ABRIR MODAL
+
+function abrirModal() {
+
+    idEdicao = null;
+
+    document.getElementById("formServico").reset();
+
+    document.getElementById("tituloModal").textContent =
+        "Nova ordem de serviço";
+
+    document.getElementById("status").value =
+        "Em avaliação";
+
+    document.getElementById("data").value =
+        dataAtual();
+
+    document.getElementById("modalFundo")
+        .classList.add("aberto");
+
+    document.getElementById("cliente").focus();
+
+}
+
+// FECHAR MODAL
+
+function fecharModal() {
+
+    document.getElementById("modalFundo")
+        .classList.remove("aberto");
+
+}
+
+// SALVAR ORDEM DE SERVIÇO
+
+document.getElementById("formServico")
+    .addEventListener("submit", function(evento) {
+
+        evento.preventDefault();
+
+        const item = {
+
+            id: idEdicao === null
+                ? Math.max(Date.now(), ...servicos.map(function(s) {
+                    return Number(s.id) || 0;
+                }) ) + 1
+                : idEdicao,
+
+            nome: document.getElementById("nome").value.trim(),
+
+            cliente: document.getElementById("cliente").value.trim(),
+
+            telefone: document.getElementById("telefone").value.trim(),
+
+            placa: document.getElementById("placa").value
+                .trim().toUpperCase(),
+
+            marca: document.getElementById("marca").value.trim(),
+
+            modelo: document.getElementById("modelo").value.trim(),
+
+            ano: document.getElementById("ano").value,
+
+            quilometragem: document.getElementById("quilometragem").value,
+
+            combustivel: document.getElementById("combustivel").value,
+
+            mecanico: document.getElementById("mecanico").value.trim(),
+
+            preco: Number(document.getElementById("preco").value),
+
+            data: document.getElementById("data").value,
+
+            status: document.getElementById("status").value,
+
+            descricao: document.getElementById("descricao").value.trim(),
+
+            observacoes: document.getElementById("observacoes").value.trim()
+
+        };
+
+        if (
+            !item.nome ||
+            !item.cliente ||
+            !item.placa ||
+            !item.marca ||
+            !item.modelo ||
+            !item.data ||
+            !Number.isFinite(item.preco) ||
+            item.preco < 0
+        ) {
+
+            alert("Confira os campos obrigatórios.");
+
+            return;
+
+        }
+
+        if (idEdicao === null) {
+
+            servicos.push(item);
+
+            alert("Ordem de serviço cadastrada com sucesso!");
+
+        } else {
+
+            const indice = servicos.findIndex(function(servico) {
+                return servico.id === idEdicao;
+            });
+
+            if (indice !== -1) {
+                servicos[indice] = item;
+            }
+
+            alert("Ordem de serviço atualizada com sucesso!");
+
+        }
+
+        atualizarTudo();
+
+        fecharModal();
+
+    });
+
+// EDITAR ORDEM DE SERVIÇO
+
+function editarServico(id) {
+
+    const item = servicos.find(function(servico) {
+        return servico.id === id;
+    });
+
+    if (!item) {
+        return;
+    }
+
+    idEdicao = id;
+
+    document.getElementById("nome").value = item.nome;
+    document.getElementById("cliente").value = item.cliente;
+    document.getElementById("telefone").value = item.telefone;
+    document.getElementById("placa").value = item.placa;
+    document.getElementById("marca").value = item.marca;
+    document.getElementById("modelo").value = item.modelo;
+    document.getElementById("ano").value = item.ano;
+    document.getElementById("quilometragem").value = item.quilometragem;
+    document.getElementById("combustivel").value = item.combustivel;
+    document.getElementById("mecanico").value = item.mecanico;
+    document.getElementById("preco").value = item.preco;
+    document.getElementById("data").value = item.data;
+    document.getElementById("status").value = item.status;
+    document.getElementById("descricao").value = item.descricao;
+    document.getElementById("observacoes").value = item.observacoes;
+
+    document.getElementById("tituloModal").textContent =
+        "Editar OS #" + item.id;
+
+    document.getElementById("modalFundo")
+        .classList.add("aberto");
+
+}
+
+// EXCLUIR ORDEM DE SERVIÇO
+
+function excluirServico(id) {
+
+    const confirmar = confirm(
+        "Deseja realmente excluir a ordem de serviço #" + id + "?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    servicos = servicos.filter(function(item) {
+        return item.id !== id;
+    });
+
+    atualizarTudo();
+
+}
+
+// ATUALIZAR TELA E ARMAZENAMENTO
+
+function atualizarTudo() {
+
+    salvarDados();
+
+    atualizarIndicadores();
+
+    renderizarKanban();
+
+}
+
+// FECHAR MODAL AO CLICAR FORA
+
+document.getElementById("modalFundo")
+    .addEventListener("click", function(evento) {
+
+        if (evento.target === this) {
+            fecharModal();
+        }
+
+    });
+
+// FECHAR MODAL COM ESC
+
+document.addEventListener("keydown", function(evento) {
+
+    if (evento.key === "Escape") {
+        fecharModal();
+    }
+
+});
+
+// PLACA EM MAIÚSCULAS
+
+document.getElementById("placa")
+    .addEventListener("input", function() {
+
+        this.value = this.value.toUpperCase();
+
+    });
+
+// INICIALIZAÇÃO
+
+atualizarTudo();
+
+</script>
+
+</body>
+</html>
