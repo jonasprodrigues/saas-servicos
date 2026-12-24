@@ -1,5 +1,8 @@
 # saas-servicos# ⏱️ Na Hora Certa — SaaS de Gestão para Serviços
 
+![Dashboard do sistema](./08-screenshots/index.png)
+
+
 **Na Hora Certa** é um SaaS vertical multi-nicho desenvolvido para simplificar a rotina de pequenos e médios prestadores de serviços no Brasil, com foco inicial em **Oficinas Mecânicas** e **Salões de Beleza**.
 
 A plataforma combina um núcleo único de gestão (clientes, catálogo, financeiro e assinaturas) com módulos operacionais específicos ativados conforme o segmento escolhido pela empresa no onboarding.
