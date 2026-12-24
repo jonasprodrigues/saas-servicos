@@ -120,7 +120,7 @@ As seguintes telas deverão ser desenvolvidas:
 
 ### 4.2. Módulo específico — Oficina mecânica
 
-- Cadastro de veículos.
+- Cadastro  de veículos.
 - Identificação por placa.
 - Cadastro e consulta de clientes vinculados aos veículos.
 - Abertura de Ordem de Serviço (OS).
@@ -184,22 +184,22 @@ O cronograma considera uma atividade principal por dia, com entrega verificável
 
 | Dia | Status | Atividade | Resultado esperado |
 |---|---|---|---|
-| 22/12/2026 | <span style="color: green">**PRONTO**</span> | Definição da identidade visual, estrutura do projeto e organização do HTML | Arquivo inicial e padrão visual definidos |
-| 22/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do layout principal, menu lateral e cabeçalho | Estrutura de navegação funcional |
-| 23/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do Dashboard | Painel com indicadores e informações fictícias |
-| 23/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento da tela de Clientes | Listagem, cadastro e edição simulados |
-| 24/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento da tela de Serviços | Cadastro, edição e gerenciamento de preços |
-| 24/12/2026 | <span style="color: green">**PRONTO**</span> | Desenvolvimento do módulo Financeiro | Controle de entradas, saídas e resumo financeiro |
-| 25/12/2026 | **PENDENTE** | Desenvolvimento do módulo específico do nicho piloto | Fluxo principal do segmento funcionando |
-| 25/12/2026 | **PENDENTE** | Implementação das interações, modais, notificações e armazenamento local | Operações simuladas funcionando |
-| 26/12/2026 | **PENDENTE** | Responsividade, revisão visual e correção de erros | Protótipo HTML/CSS/JavaScript revisado e adaptado a diferentes dispositivos |
-| 27/12/2026 | **PENDENTE** | Preparação do ambiente React e migração da estrutura HTML/CSS/JavaScript para componentes React | Aplicação convertida para React, com componentes e páginas organizados |
-| 28/12/2026 | **PENDENTE** | Configuração do projeto Supabase e integração com React | Aplicação conectada ao banco de dados Supabase |
-| 28/12/2026 | **PENDENTE** | Modelagem do banco de dados e criação das tabelas necessárias | Estrutura do banco de dados criada e relacionamentos definidos |
-| 29/12/2026 | **PENDENTE** | Implementação das operações de cadastro, consulta, edição e exclusão (CRUD) | Aplicação realizando operações reais no banco de dados |
-| 29/12/2026 | **PENDENTE** | Testes de cadastros, consultas, alterações e exclusões | Operações verificadas e dados persistidos corretamente no Supabase |
-| 30/12/2026 | **PENDENTE** | Testes de integração, responsividade e correção de erros | Aplicação integrada e funcionamento validado |
-| 30/12/2026 | **PENDENTE** | Apresentação e documentação técnica | Versão V1 documentada e pronta para validação |
+| 22/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Definição da identidade visual, estrutura do projeto e organização do HTML | Arquivo inicial e padrão visual definidos |
+| 22/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Desenvolvimento do layout principal, menu lateral e cabeçalho | Estrutura de navegação funcional |
+| 23/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Desenvolvimento do Dashboard | Painel com indicadores e informações fictícias |
+| 23/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Desenvolvimento da tela de Clientes | Listagem, cadastro e edição simulados |
+| 24/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Desenvolvimento da tela de Serviços | Cadastro, edição e gerenciamento de preços |
+| 24/12/2026 | ![PRONTO](https://img.shields.io/badge/PRONTO-brightgreen) | Desenvolvimento do módulo Financeiro | Controle de entradas, saídas e resumo financeiro |
+| 25/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Desenvolvimento do módulo específico do nicho piloto | Fluxo principal do segmento funcionando |
+| 25/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Implementação das interações, modais, notificações e armazenamento local | Operações simuladas funcionando |
+| 26/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Responsividade, revisão visual e correção de erros | Protótipo HTML/CSS/JavaScript revisado e adaptado a diferentes dispositivos |
+| 27/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Preparação do ambiente React e migração da estrutura HTML/CSS/JavaScript para componentes React | Aplicação convertida para React, com componentes e páginas organizados |
+| 28/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Configuração do projeto Supabase e integração com React | Aplicação conectada ao banco de dados Supabase |
+| 28/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Modelagem do banco de dados e criação das tabelas necessárias | Estrutura do banco de dados criada e relacionamentos definidos |
+| 29/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Implementação das operações de cadastro, consulta, edição e exclusão (CRUD) | Aplicação realizando operações reais no banco de dados |
+| 29/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Testes de cadastros, consultas, alterações e exclusões | Operações verificadas e dados persistidos corretamente no Supabase |
+| 30/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Testes de integração, responsividade e correção de erros | Aplicação integrada e funcionamento validado |
+| 30/12/2026 | ![PENDENTE](https://img.shields.io/badge/PENDENTE-lightcoral) | Apresentação e documentação técnica | Versão V1 documentada e pronta para validação |
 
 ### 6.1. Controle diário de atividades
 
